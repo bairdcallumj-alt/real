@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zombies in the Past: Myth, History, and Culture | Ministry of Health (Learning Simulation)</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --ink:#0b1220; --muted:#4b5563; --line:#e5e7eb;
+      --navy:#0b2a4a; --teal:#0f766e; --teal2:#0ea5a0;
+      --warn:#b45309; --warnbg:#fff7ed; --radius:18px; --shadow:0 10px 30px rgba(2,8,23,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(15,118,110,.16), transparent 55%),
+        radial-gradient(900px 520px at 90% 0%, rgba(14,165,160,.14), transparent 55%),
+        var(--bg);
+      line-height:1.55;
+    }
+    .banner{
+      background: linear-gradient(90deg, var(--navy), #0a3b62 55%, #074a55);
+      color:#fff; padding:22px 18px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+    .mast{
+      max-width:980px; margin:0 auto;
+      display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    }
+    .brand{display:flex; align-items:center; gap:12px; min-width:260px;}
+    .crest{
+      width:40px; height:40px; border-radius:10px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      display:grid; place-items:center;
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+    }
+    .brand h1{margin:0; font-size:15px; letter-spacing:.3px; font-weight:750;}
+    .brand .sub{margin:2px 0 0; opacity:.9; font-size:12px; letter-spacing:.2px;}
+    .meta{display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px; border-radius:999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      font-size:12px; letter-spacing:.15px; white-space:nowrap;
+    }
+    .dot{width:8px;height:8px;border-radius:99px;background:var(--teal2); box-shadow:0 0 0 4px rgba(14,165,160,.18);}
+    .dot.warn{background:#f59e0b; box-shadow:0 0 0 4px rgba(245,158,11,.18);}
+    .container{max-width:980px; margin:18px auto 54px; padding:0 18px;}
+    .headline{margin-top:18px; display:grid; grid-template-columns:1.2fr .8fr; gap:18px; align-items:stretch;}
+    @media (max-width: 860px){ .headline{grid-template-columns:1fr;} .meta{justify-content:flex-start;} }
+    .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px;}
+    .title{margin:0 0 6px; font-size:30px; line-height:1.15; letter-spacing:-.3px;}
+    .lead{margin:0; color:var(--muted); font-size:15px;}
+    .kicker{display:inline-flex; gap:8px; align-items:center; font-size:12px; letter-spacing:.25px; text-transform:uppercase; color:var(--teal); font-weight:700; margin-bottom:10px;}
+    .kline{width:26px; height:2px; background:var(--teal); border-radius:99px;}
+    .callout{border-left:6px solid var(--warn); background:var(--warnbg); padding:14px; border-radius:14px; border:1px solid rgba(180,83,9,.18);}
+    .callout h3{margin:0 0 6px; font-size:14px; letter-spacing:.2px; text-transform:uppercase; color:#7c2d12;}
+    .callout p{margin:0; color:#7c2d12;}
+    h2{margin:18px 0 10px; font-size:18px; letter-spacing:-.2px;}
+    .figbox{border-radius:16px; border:1px solid var(--line); overflow:hidden; background:#fff;}
+    .figbox img{display:block; width:100%; height:auto;}
+    .caption{margin-top:10px; color:var(--muted); font-size:12px;}
+    .quote{margin:10px 0 0; padding:12px 14px; border-radius:16px; border:1px solid var(--line); background:#fbfdff; position:relative;}
+    .quote:before{content:""; position:absolute; left:14px; top:-7px; width:14px; height:14px; background:#fbfdff; border-left:1px solid var(--line); border-top:1px solid var(--line); transform:rotate(45deg);}
+    .quote p{margin:0; color:#0b2a4a;}
+    .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+    @media (max-width: 860px){ .grid2{grid-template-columns:1fr;} }
+    .facts{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:10px;}
+    .facts li{display:flex; gap:10px; align-items:flex-start; padding:10px; border-radius:14px; border:1px solid var(--line); background:#fff;}
+    .tick{width:22px;height:22px;border-radius:8px;display:grid;place-items:center;background:rgba(14,165,160,.12);border:1px solid rgba(14,165,160,.22);color:var(--teal);flex:0 0 auto;margin-top:1px;font-weight:900;}
+    .small{font-size:12px; color:var(--muted); margin-top:10px;}
+    .stages{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:10px;}
+    @media (max-width:980px){ .stages{grid-template-columns:1fr 1fr;} }
+    @media (max-width:520px){ .stages{grid-template-columns:1fr;} }
+    .stage{border:1px solid var(--line); border-radius:16px; padding:12px; background:linear-gradient(180deg, rgba(15,118,110,.06), rgba(255,255,255,0));}
+    .stage .num{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(15,118,110,.12);color:var(--teal);font-weight:800;margin-bottom:8px;}
+    .stage h4{margin:0 0 6px; font-size:14px; letter-spacing:-.1px;}
+    .stage p{margin:0; color:var(--muted); font-size:13px;}
+    .videoWrap{margin-top:12px; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fff;}
+    .videoHead{padding:12px 12px 10px; border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(15,118,110,.06), rgba(255,255,255,0));}
+    .videoHead .label{font-size:12px; letter-spacing:.25px; text-transform:uppercase; color:var(--teal); font-weight:800;}
+    .videoHead .desc{margin:6px 0 0; color:var(--muted); font-size:13px;}
+    .iframeBox{position:relative; width:100%; padding-top:56.25%;}
+    .iframeBox iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+    .footer{margin-top:18px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center;}
+    a{color:var(--teal); text-decoration:none;}
+    a:hover{text-decoration:underline;}
+  
+
+    /* small additions for multi-figure layout (keeps original look) */
+    .figgrid{display:grid; gap:14px;}
+    @media (min-width: 860px){ .figgrid{grid-template-columns:1fr;} }
+    .figbox svg{width:100%; height:auto; display:block;}
+    .caption{color:var(--muted); font-size:13px; margin-top:10px;}
+  </style>
+</head>
+<body>
+<header class="banner">
+  <div class="mast">
+    <div class="brand">
+      <div class="crest" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2l7 4v6c0 5-3 9-7 10-4-1-7-5-7-10V6l7-4z" stroke="white" stroke-width="1.6"/>
+          <path d="M8 12h8" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M12 8v8" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Ministry of Health</h1>
+        <div class="sub">Public information page · Learning simulation</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="pill"><span class="dot warn"></span><strong>Advisory</strong> · Historical belief under review</div>
+      <div class="pill"><span class="dot"></span><strong>Status</strong> · Under investigation</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="headline">
+    <div class="card">
+      <div class="kicker"><span class="kline"></span>Briefing</div>
+      <h1 class="title">Zombies in the Past: Myth, History, and Culture</h1>
+      <p class="lead">
+        This page summarises where the zombie idea originated and how early explanations tried to describe a living body without full control.
+        The aim is to examine language and evidence — not rumours.
+      </p>
+
+      <div style="height:12px"></div>
+      <div class="callout">
+        <h3>Key point</h3>
+        <p>
+          In Haitian belief, a <strong>zombie</strong> was not an infectious movie monster. It was understood as a <strong>living person</strong>
+          whose <strong>will, memory, or control</strong> had been removed. Many explanations focused on <strong>toxins</strong>, <strong>burial</strong>,
+          <strong>drug-induced control</strong>, and <strong>trauma</strong>.
+        </p>
+      </div>
+
+      <h2>What is it?</h2>
+      <p>
+        A traditional zombie was described as a person who appeared alive but behaved as if they were <strong>not fully conscious</strong>:
+        slow, silent, obedient, and detached. Stories often involved a figure who could create or control zombies (sometimes called a <strong>bokor</strong>).
+      </p>
+
+      <h2>What to look for</h2>
+      <p>
+        When investigating historical claims, officials look for patterns: repeated details across accounts, consistent vocabulary, and clear descriptions
+        of physical effects (e.g., <em>paralysis</em>, <em>confusion</em>, <em>memory loss</em>). The goal is to separate <strong>belief</strong> from
+        <strong>mechanism</strong>.
+      </p>
+
+      <h2>Key terms</h2>
+      <ul class="facts" aria-label="Key terms">
+        <li><span class="tick">i</span><span><strong>Zombie:</strong> in Haitian tradition, a living person believed to have lost free will.</span></li>
+        <li><span class="tick">i</span><span><strong>Bokor:</strong> a person believed to create or control zombies (in some accounts).</span></li>
+        <li><span class="tick">i</span><span><strong>Toxin:</strong> a substance that can disrupt the nervous system and body functions.</span></li>
+        <li><span class="tick">i</span><span><strong>Paralysis:</strong> loss of movement; can make someone appear “dead” or unresponsive.</span></li>
+        <li><span class="tick">i</span><span><strong>Oxygen deprivation:</strong> low oxygen reaching the brain; can damage thinking and memory.</span></li>
+        <li><span class="tick">i</span><span><strong>Drug-induced control:</strong> ongoing substances believed to reduce resistance and agency.</span></li>
+        <li><span class="tick">i</span><span><strong>Trauma / dissociation:</strong> psychological shock that can cause detachment or memory loss.</span></li>
+      </ul>
+
+      <h2>Why zombies were feared</h2>
+      <p>
+        Early zombie stories were unsettling because the person was described as <strong>alive</strong> — but not fully in control. The fear was not infection.
+        The fear was being present in your own body, but unable to direct it.
+      </p>
+
+      <div class="quote">
+        <p><strong>Investigation note:</strong> If a story includes a detailed physical process (what was taken, what happened to the body, and what changed in behaviour),
+        it is easier to test and question than a claim with no mechanism.</p>
+      </div>
+
+      <h2>Field note extract</h2>
+      <p class="lead">
+        Investigators often write short observations like this. Read it once, then read it again looking for “evidence words”.
+      </p>
+      <div class="quote">
+        <p>
+          “Witnesses reported an individual declared deceased after a sudden collapse. Days later, the person was seen moving slowly and speaking very little.
+          Family members described memory loss and an unusually compliant mood. Locals attributed the change to a powder and later ‘maintenance’ dosing.”
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kicker"><span class="kline"></span>Observed evidence</div>
+
+      <div class="figgrid">
+        <div>
+          <div class="figbox"><svg viewBox="0 0 900 520" role="img" aria-label="Diagram showing a toxin affecting nerves and muscles" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg{fill:#f6f8fb}
+      .card{fill:#ffffff;stroke:#e5e7eb;stroke-width:2}
+      .h{font:700 26px system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+      .t{font:600 18px system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+      .s{font:500 16px system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;fill:#4b5563}
+      .ink{fill:#0b1220}
+      .teal{stroke:#0f766e;fill:none;stroke-width:4}
+      .navy{stroke:#0b2a4a;fill:none;stroke-width:4}
+      .warn{fill:#fff7ed;stroke:#b45309;stroke-width:2}
+      .pill{fill:#0f766e;opacity:.12}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="900" height="520" rx="26"/>
+  <rect class="card" x="34" y="34" width="832" height="452" rx="22"/>
+  <text x="70" y="95" class="h ink">Theory 1: Toxins / “Zombie Powder”</text>
+  <text x="70" y="130" class="s">How people thought the body could look dead while the person was still alive.</text>
+
+  <!-- left: container -->
+  <rect x="80" y="170" width="230" height="260" rx="18" class="warn"/>
+  <text x="105" y="210" class="t ink">Substance</text>
+  <text x="105" y="240" class="s">Powder / potion</text>
+  <text x="105" y="270" class="s">applied to skin</text>
+  <text x="105" y="300" class="s">or swallowed</text>
+  <rect x="105" y="330" width="165" height="70" rx="14" class="pill"/>
+  <text x="122" y="372" class="t ink">“toxin”</text>
+
+  <!-- center: body -->
+  <g transform="translate(380,150)">
+    <path d="M90 70
+             c 40 0 70 30 70 70
+             c 0 35 -18 55 -36 70
+             c -10 9 -12 20 -12 34
+             v 12
+             h -44
+             v -12
+             c 0 -14 -2 -25 -12 -34
+             c -18 -15 -36 -35 -36 -70
+             c 0 -40 30 -70 70 -70z" fill="#ffffff" stroke="#0b2a4a" stroke-width="4"/>
+    <circle cx="90" cy="55" r="34" fill="#ffffff" stroke="#0b2a4a" stroke-width="4"/>
+    <path d="M90 95 v 180" class="navy" stroke-linecap="round"/>
+    <path d="M90 150 c -40 10 -60 40 -70 70" class="teal" stroke-linecap="round"/>
+    <path d="M90 150 c 40 10 60 40 70 70" class="teal" stroke-linecap="round"/>
+    <circle cx="90" cy="150" r="8" fill="#0f766e"/>
+    <text x="145" y="155" class="t ink">Nerves</text>
+    <text x="145" y="178" class="s">signals disrupted</text>
+  </g>
+
+  <!-- right: effects -->
+  <rect x="640" y="170" width="220" height="260" rx="18" class="card"/>
+  <text x="665" y="210" class="t ink">Expected effects</text>
+  <text x="665" y="245" class="s">• slowed breathing</text>
+  <text x="665" y="273" class="s">• weak pulse</text>
+  <text x="665" y="301" class="s">• paralysis</text>
+  <text x="665" y="329" class="s">• confusion</text>
+  <text x="665" y="357" class="s">• memory loss</text>
+
+  <!-- arrows -->
+  <path d="M320 300 C 360 300 360 300 400 300" class="teal" marker-end="url(#arrow)"/>
+  <path d="M595 300 C 620 300 620 300 640 300" class="teal" marker-end="url(#arrow)"/>
+
+  <text x="70" y="465" class="s">Inquiry focus: vocabulary (toxin, paralysis) and cause → effect reasoning.</text>
+</svg></div>
+          <div class="caption">Figure 1: A simplified model of how people described <strong>toxins</strong> and <strong>paralysis</strong> creating a “zombie-like” state.</div>
+        </div>
+
+        <div>
+          <div class="figbox"><svg viewBox="0 0 900 520" role="img" aria-label="Diagram showing oxygen deprivation affecting the brain" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg{fill:#f6f8fb}
+      .card{fill:#ffffff;stroke:#e5e7eb;stroke-width:2}
+      .h{font:700 26px system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+      .t{font:600 18px system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+      .s{font:500 16px system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;fill:#4b5563}
+      .ink{fill:#0b1220}
+      .teal{stroke:#0f766e;fill:none;stroke-width:4}
+      .navy{stroke:#0b2a4a;fill:none;stroke-width:4}
+      .warn{fill:#fff7ed;stroke:#b45309;stroke-width:2}
+    </style>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="900" height="520" rx="26"/>
+  <rect class="card" x="34" y="34" width="832" height="452" rx="22"/>
+  <text x="70" y="95" class="h ink">Theory 2: Burial &amp; Oxygen Deprivation</text>
+  <text x="70" y="130" class="s">A historical fear: being declared dead too early. Low oxygen can harm brain function.</text>
+
+  <!-- coffin -->
+  <g transform="translate(70,170)">
+    <rect x="0" y="0" width="300" height="260" rx="22" class="warn"/>
+    <rect x="28" y="30" width="244" height="200" rx="18" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <path d="M70 70 h160" stroke="#0b2a4a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M70 110 h160" stroke="#0b2a4a" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+    <text x="28" y="248" class="t ink">“burial”</text>
+    <text x="128" y="248" class="s">→ reduced air</text>
+  </g>
+
+  <!-- brain -->
+  <g transform="translate(430,165)">
+    <path d="M150 90
+             c 30 -45 90 -45 120 0
+             c 20 32 10 70 -14 92
+             c 12 36 -12 70 -48 72
+             c -18 25 -55 28 -76 6
+             c -34 12 -66 -12 -68 -46
+             c -26 -10 -40 -46 -24 -78
+             c -10 -24 0 -50 22 -64
+             c 10 -8 22 -12 34 -10
+             c 10 -18 30 -30 52 -30z"
+          fill="#ffffff" stroke="#0b2a4a" stroke-width="4"/>
+    <circle cx="230" cy="120" r="10" fill="#0f766e"/>
+    <text x="250" y="126" class="t ink">Brain</text>
+    <text x="250" y="150" class="s">needs oxygen</text>
+
+    <path d="M90 190 c 40 0 70 0 120 0" class="teal" stroke-linecap="round"/>
+    <text x="90" y="225" class="s">low oxygen → confusion / memory loss</text>
+  </g>
+
+  <!-- arrows and effects -->
+  <path d="M380 300 C 410 300 410 300 430 300" class="teal" marker-end="url(#arrow2)"/>
+
+  <rect x="650" y="170" width="210" height="260" rx="18" class="card"/>
+  <text x="675" y="210" class="t ink">Linked vocabulary</text>
+  <text x="675" y="245" class="s">• oxygen deprivation</text>
+  <text x="675" y="273" class="s">• brain function</text>
+  <text x="675" y="301" class="s">• memory loss</text>
+  <text x="675" y="329" class="s">• altered behaviour</text>
+
+  <text x="70" y="465" class="s">Inquiry focus: explain the term oxygen deprivation using the diagram.</text>
+</svg></div>
+          <div class="caption">Figure 2: How <strong>oxygen deprivation</strong> was used to explain altered behaviour after burial or near-death events.</div>
+        </div>
+
+        <div>
+          <div class="figbox"><svg viewBox="0 0 900 520" role="img" aria-label="Diagram comparing drug-induced control and psychological trauma" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bg{fill:#f6f8fb}
+      .card{fill:#ffffff;stroke:#e5e7eb;stroke-width:2}
+      .h{font:700 26px system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+      .t{font:600 18px system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+      .s{font:500 16px system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;fill:#4b5563}
+      .ink{fill:#0b1220}
+      .teal{stroke:#0f766e;fill:none;stroke-width:4}
+      .navy{stroke:#0b2a4a;fill:none;stroke-width:4}
+      .warn{fill:#fff7ed;stroke:#b45309;stroke-width:2}
+    </style>
+    <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="900" height="520" rx="26"/>
+  <rect class="card" x="34" y="34" width="832" height="452" rx="22"/>
+  <text x="70" y="95" class="h ink">Theory 3: Control (Drugs) vs Trauma</text>
+  <text x="70" y="130" class="s">Two different explanations for a person seeming present, but not fully “themselves”.</text>
+
+  <!-- left: drugs -->
+  <rect x="80" y="175" width="340" height="255" rx="20" class="card"/>
+  <text x="110" y="215" class="t ink">Drug-induced control</text>
+  <text x="110" y="248" class="s">Ongoing substances thought to</text>
+  <text x="110" y="272" class="s">reduce resistance and will.</text>
+  <path d="M120 310 h200" class="teal" marker-end="url(#arrow3)"/>
+  <text x="110" y="350" class="s">passive → compliant → directed</text>
+  <rect x="110" y="372" width="240" height="40" rx="12" class="warn"/>
+  <text x="124" y="398" class="t ink">vocab: “drug-induced”</text>
+
+  <!-- right: trauma -->
+  <rect x="480" y="175" width="380" height="255" rx="20" class="card"/>
+  <text x="510" y="215" class="t ink">Psychological trauma</text>
+  <text x="510" y="248" class="s">Shock or fear could cause</text>
+  <text x="510" y="272" class="s">dissociation or memory loss.</text>
+  <path d="M520 310 h240" class="teal" marker-end="url(#arrow3)"/>
+  <text x="510" y="350" class="s">numb → detached → confused</text>
+  <rect x="510" y="372" width="290" height="40" rx="12" class="warn"/>
+  <text x="524" y="398" class="t ink">vocab: “trauma”, “dissociation”</text>
+
+  <!-- divider label -->
+  <path d="M450 160 v 300" stroke="#e5e7eb" stroke-width="3"/>
+  <text x="406" y="164" class="s">compare</text>
+
+  <text x="70" y="465" class="s">Inquiry focus: define each term and explain the difference using two precise sentences.</text>
+</svg></div>
+          <div class="caption">Figure 3: Comparing <strong>drug-induced control</strong> and <strong>trauma</strong> as explanations for reduced agency.</div>
+        </div>
+      </div>
+
+      <h2>Why this is still discussed</h2>
+      <p class="lead" style="margin-top:6px">
+        These explanations sit on a boundary between belief and biology. Even when the story is cultural, the vocabulary often describes real effects on the body.
+      </p>
+
+      <div class="videoWrap">
+        <div class="videoHead">
+          <div class="label">Source note</div>
+          <p class="desc">
+            Zombie stories have been recorded in books and interviews for over a century. When reading sources, pay attention to what is <em>claimed</em>, what is <em>observed</em>, and what is <em>assumed</em>.
+          </p>
+        </div>
+        <div style="padding:14px">
+          <p><strong>Tip:</strong> If a source uses precise words (toxin, paralysis, dosing, oxygen deprivation), you can test those ideas using science vocabulary.</p>
+          <p class="small">Note: This page is a learning simulation and is designed for classroom inquiry.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:18px">
+    <div class="kicker"><span class="kline"></span>How theories explained “zombies”</div>
+    <h2>How did people think zombies were made?</h2>
+
+    <div class="grid2">
+      <div>
+        <p>
+          Many accounts describe a sequence: a person becomes <strong>unresponsive</strong>, is believed to be dead, then later returns with reduced memory or agency.
+          Theories focused on processes that could change the body and brain.
+        </p>
+
+        <ul class="facts" aria-label="Theory highlights">
+          <li><span class="tick">✓</span><span><strong>Toxins / powders:</strong> substances believed to slow breathing and cause paralysis.</span></li>
+          <li><span class="tick">✓</span><span><strong>Burial / low oxygen:</strong> oxygen deprivation believed to damage memory and behaviour.</span></li>
+          <li><span class="tick">✓</span><span><strong>Drug-induced control:</strong> ongoing dosing believed to keep a person passive and compliant.</span></li>
+          <li><span class="tick">✓</span><span><strong>Trauma:</strong> shock and fear believed to cause dissociation or detachment.</span></li>
+        </ul>
+
+        <div class="quote">
+          <p><strong>Working idea:</strong> a “zombie-like” state can be explained as a loss of normal signalling (nerves ↔ muscles), reduced oxygen to the brain,
+          or altered psychology — depending on the account.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2>What we know (and don’t)</h2>
+        <ul class="facts">
+          <li><span class="tick">✓</span><span><strong>Known:</strong> the zombie concept exists as a documented cultural belief with consistent themes.</span></li>
+          <li><span class="tick">✓</span><span><strong>Known:</strong> toxins, oxygen deprivation, and trauma can alter movement, memory, and behaviour.</span></li>
+          <li><span class="tick">✓</span><span><strong>Unknown:</strong> whether any specific historical “zombie” report can be verified with certainty.</span></li>
+          <li><span class="tick">✓</span><span><strong>Unknown:</strong> what substances (if any) were used in each claimed case.</span></li>
+        </ul>
+        <p class="small">
+          Note: This page does not claim zombies are real. It examines how people tried to explain the idea using vocabulary and mechanisms.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:18px">
+    <div class="kicker"><span class="kline"></span>Observed stages</div>
+    <h2>Documented stages of a “zombie” claim</h2>
+    <div class="stages" aria-label="Four stages commonly described in zombie accounts">
+      <div class="stage"><div class="num">1</div><h4>Collapse</h4><p>A person is reported to become suddenly unresponsive, ill, or motionless.</p></div>
+      <div class="stage"><div class="num">2</div><h4>Declared dead</h4><p>The person is assumed dead and may be buried or removed from medical care.</p></div>
+      <div class="stage"><div class="num">3</div><h4>Return</h4><p>The person is seen alive later, often described with memory loss, confusion, or altered behaviour.</p></div>
+      <div class="stage"><div class="num">4</div><h4>Explanation</h4><p>The account is explained using terms like toxin, paralysis, dosing, oxygen deprivation, or trauma.</p></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:18px">
+    <div class="kicker"><span class="kline"></span>Activities</div>
+    <h2>Student activities: vocabulary and investigation</h2>
+    <p class="lead">
+      These tasks are designed to be completed directly from this page. Answer in your book.
+      The goal is to use vocabulary accurately and support claims with evidence.
+    </p>
+
+    <details open style="margin-top:12px">
+      <summary style="cursor:pointer; font-weight:800; color:var(--navy);">
+        Activity 1 — Define &amp; quote (vocabulary precision)
+      </summary>
+      <div style="margin-top:10px">
+        <ol>
+          <li>Choose <strong>three</strong> vocabulary terms from the <strong>Key terms</strong> list.</li>
+          <li>Write a definition in your own words.</li>
+          <li>Copy <strong>one sentence</strong> from the page that shows how the term is used.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer; font-weight:800; color:var(--navy);">
+        Activity 2 — Match term to mechanism
+      </summary>
+      <div style="margin-top:10px">
+        <p>Copy and complete this in your book (use arrows):</p>
+        <div class="quote"><p><strong>term</strong> → what it affects → what a witness might notice</p></div>
+        <p>Complete the chain for each term:</p>
+        <ul>
+          <li><strong>toxin</strong> → __________ → __________</li>
+          <li><strong>paralysis</strong> → __________ → __________</li>
+          <li><strong>oxygen deprivation</strong> → __________ → __________</li>
+          <li><strong>drug-induced control</strong> → __________ → __________</li>
+          <li><strong>trauma / dissociation</strong> → __________ → __________</li>
+        </ul>
+      </div>
+    </details>
+
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer; font-weight:800; color:var(--navy);">
+        Activity 3 — Vocab inquiry questions (tight investigation)
+      </summary>
+      <div style="margin-top:10px">
+        <p><strong>Answer each question using the exact vocabulary from the page.</strong></p>
+        <ol>
+          <li><strong>What does the word <em>toxin</em> mean</strong> in this text, and how is it linked to zombie creation?</li>
+          <li><strong>How is the term <em>paralysis</em> used</strong> to explain zombie behaviour?</li>
+          <li><strong>What does <em>oxygen deprivation</em> mean</strong>, and why is it important to zombie theories?</li>
+          <li><strong>How is <em>drug-induced control</em> different</strong> from poisoning in this text?</li>
+          <li><strong>What does <em>trauma</em> explain</strong> about zombie-like behaviour?</li>
+        </ol>
+      </div>
+    </details>
+
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer; font-weight:800; color:var(--navy);">
+        Activity 4 — Evidence words
+      </summary>
+      <div style="margin-top:10px">
+        <ol>
+          <li>Find <strong>two sentences</strong> that use “evidence words” (examples: <em>reported</em>, <em>witnesses</em>, <em>documented</em>, <em>described</em>).</li>
+          <li>Underline the evidence word in each sentence.</li>
+          <li>Explain: does the sentence describe something <strong>observed</strong> or something <strong>believed</strong>?</li>
+        </ol>
+      </div>
+    </details>
+
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer; font-weight:800; color:var(--navy);">
+        Activity 5 — Official summary (keep it calm)
+      </summary>
+      <div style="margin-top:10px">
+        <p>Write a 4–5 sentence summary that could appear on an official information site. You must include:</p>
+        <ul>
+          <li>two vocabulary terms from the Key terms list</li>
+          <li>one “known” point and one “unknown” point</li>
+          <li>a calm, professional tone (no panic words)</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="footer">
+    <div class="small">
+      Prepared for classroom use · Learning simulation
+    </div>
+  </section>
+
+    <div class="small">
+      Prepared for classroom use · Learning simulation
+    </div>
+  </section>
+</main>
+</body>
+</html>
